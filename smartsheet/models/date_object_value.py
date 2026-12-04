@@ -17,7 +17,7 @@
 
 from __future__ import absolute_import
 
-from datetime import datetime
+from datetime import date, datetime
 
 from dateutil.parser import parse
 
@@ -48,7 +48,7 @@ class DateObjectValue(ObjectValue):
 
     @value.setter
     def value(self, value):
-        if isinstance(value, datetime):
+        if isinstance(value, date):
             self._value = value
         else:
             if isinstance(value, six.string_types):
