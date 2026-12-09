@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [x.x.x] - Unreleased
 
+## [5.1.0] - 2026-12-09
+
 ### Added
 
 - Project URLs (homepage, documentation, source, issues, changelog) in the package metadata, so they show on PyPI.
