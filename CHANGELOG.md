@@ -14,6 +14,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - Added `DataClassificationSettings`, `DataClassificationLabel`, `DataClassificationDowngradeApprovalSettings`, `DataClassificationApproverEntry`, and `DataClassificationLabelApproverEntry` models.
 - Added `DataClassificationDowngradeApprovalMode` and `DataClassificationApproverType` enums.
 
+### Fixed
+
+- `DateObjectValue.value` now accepts a `datetime.date`, so DATE values read from a sheet can be written back. [#36](https://github.com/smartsheet/smartsheet-python-sdk/issues/36)
+
 ## [5.0.0] - 2026-11-16
 
 ### Added
