@@ -13,7 +13,12 @@ For detailed guidance on creating effective issues that work well with both huma
 - Python 3.10+ (required for development tooling)
 - uv package manager
 
-**Important:** While the smartsheet-python-sdk supports Python 3.7+, the uv lockfile covers Python 3.10+ only. To verify compatibility with an older Python, install with pip in that environment.
+**Important:** While the smartsheet-python-sdk supports Python 3.7+, the uv lockfile covers Python 3.10+ only. To test with an older Python, use pip in a virtual environment for that version. The mock API tests need WireMock running (see [TESTING.md](TESTING.md#prerequisites)).
+
+```bash
+pip install -e ".[test]"
+python -m pytest
+```
 
 ### Installing uv
 
