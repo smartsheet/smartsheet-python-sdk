@@ -81,6 +81,10 @@ packaging = [
     "mako"
 ]
 
+# Fixed releases of the dev tooling need 3.10+; the package itself still supports 3.7+.
+[tool.uv]
+environments = ["python_version >= '3.10'"]
+
 [tool.pytest.ini_options]
 addopts = "-ra --color=yes --showlocals --verbose --ignore=docs --ignore=examples --tb=native"
 log_cli = true
