@@ -10,10 +10,10 @@ For detailed guidance on creating effective issues that work well with both huma
 
 ### Prerequisites
 
-- Python 3.8+ (required for development tooling)
+- Python 3.10+ (required for development tooling)
 - uv package manager
 
-**Important:** While the smartsheet-python-sdk supports Python 3.7+, development requires Python 3.8+ for the uv tooling. If you need to verify Python 3.7 compatibility, you can use pip in a Python 3.7 environment, but all other development should use uv with Python 3.8+.
+**Important:** While the smartsheet-python-sdk supports Python 3.7+, the uv lockfile covers Python 3.10+ only. To verify compatibility with an older Python, install with pip in that environment.
 
 ### Installing uv
 
