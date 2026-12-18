@@ -59,3 +59,32 @@ class TestInsufficientScope:
 
         assert result.name == "ApiError"
         assert result.should_retry is False
+
+
+class TestNonObjectErrorBodies:
+    """Error responses whose body is not a JSON object must not raise"""
+
+    @staticmethod
+    def _raw_response(status_code, content):
+        resp = requests.Response()
+        resp.status_code = status_code
+        resp._content = content  # pylint: disable=W0212
+        return resp
+
+    def test_html_body_maps_to_api_error(self):
+        resp = self._raw_response(502, b"<html><body>502 Bad Gateway</body></html>")
+
+        result = OperationErrorResult(None, resp).native(None).result
+
+        assert result.name == "ApiError"
+        assert result.status_code == 502
+        assert result.code == 0
+
+    def test_json_body_that_is_not_an_object_maps_to_api_error(self):
+        for content in (b"null", b"[1, 2]", b'"oops"'):
+            resp = self._raw_response(500, content)
+
+            result = OperationErrorResult(None, resp).native(None).result
+
+            assert result.name == "ApiError"
+            assert result.status_code == 500
