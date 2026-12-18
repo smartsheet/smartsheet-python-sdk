@@ -693,9 +693,14 @@ class OperationErrorResult:
         error_payload = {}
         try:
             error_payload = self.resp.json()
-        except json.JSONDecodeError:
-            # Do not fail if the response is not JSON
+        except ValueError:
+            # Do not fail if the response is not JSON. ValueError covers both
+            # json.JSONDecodeError and the simplejson.JSONDecodeError that
+            # requests raises when simplejson is installed.
             pass
+        if not isinstance(error_payload, dict):
+            # Valid JSON that is not an object (null, a list, a string)
+            error_payload = {}
         error_code = error_payload.get("errorCode", 0)
         try:
             error_name = OperationErrorResult.error_lookup[error_code]["name"]
