@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [x.x.x] - Unreleased
 
+### Changed
+
+- Require `requests>=2.28.0`. Older versions do not raise `requests.exceptions.JSONDecodeError` for a body that is not JSON.
+
+### Fixed
+
+- An error response whose body is not JSON, such as an HTML page from a gateway, now returns an `ApiError` when `simplejson` is installed. Before, it raised `requests.exceptions.JSONDecodeError`.
+
 ## [5.1.0] - 2026-12-09
 
 ### Added
