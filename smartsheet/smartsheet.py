@@ -693,8 +693,9 @@ class OperationErrorResult:
         error_payload = {}
         try:
             error_payload = self.resp.json()
-        except json.JSONDecodeError:
-            # Do not fail if the response is not JSON
+        except requests.exceptions.JSONDecodeError:
+            # Do not fail if the response is not JSON. Unlike json.JSONDecodeError,
+            # this also catches the error requests raises when simplejson is installed.
             pass
         error_code = error_payload.get("errorCode", 0)
         try:

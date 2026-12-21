@@ -1501,7 +1501,7 @@ requires-dist = [
     { name = "pytest-instafail", marker = "extra == 'develop'" },
     { name = "pytest-rerunfailures", marker = "extra == 'test'" },
     { name = "python-dateutil" },
-    { name = "requests" },
+    { name = "requests", specifier = ">=2.28.0" },
     { name = "requests-toolbelt" },
     { name = "requests-toolbelt", marker = "extra == 'test'" },
     { name = "setuptools-scm", marker = "extra == 'docs'" },

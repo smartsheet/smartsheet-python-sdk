@@ -54,6 +54,10 @@ jobs:
         run: |
           uv run coverage run --source=smartsheet -m pytest
           uv run coverage lcov
+      - name: Run error tests with simplejson
+        run: |
+          uv run --extra test --with simplejson python -c "import requests; assert requests.compat.has_simplejson"
+          uv run --extra test --with simplejson pytest tests/mock_api/test_mock_api_errors.py
       - name: Coveralls Parallel
         uses: coverallsapp/github-action@v2
         with:
