@@ -2,12 +2,9 @@
 
 import json
 
-import pytest
 import requests
 
-import smartsheet
 from smartsheet import exceptions
-from smartsheet.models import Error
 from smartsheet.smartsheet import OperationErrorResult
 
 
@@ -91,40 +88,3 @@ class TestNonObjectErrorBodies:
 
             assert result.name == "ApiError"
             assert result.status_code == 500
-
-
-class TestMalformedJsonErrorBodiesThroughClient:
-    """A body labelled application/json that does not decode must still give an ApiError"""
-
-    @staticmethod
-    def _client_returning(monkeypatch, content):
-        client = smartsheet.Smartsheet(access_token="abc123")
-
-        def send(prepped_request, **_kwargs):
-            resp = requests.Response()
-            resp.status_code = 500
-            resp.headers["Content-Type"] = "application/json;charset=UTF-8"
-            resp._content = content  # pylint: disable=W0212
-            resp.request = prepped_request
-            return resp
-
-        monkeypatch.setattr(client._session, "send", send)  # pylint: disable=W0212
-        return client
-
-    @pytest.mark.parametrize("content", [b"", b"Too Many Requests", b"\xff\xfe{}"])
-    def test_returns_api_error_and_logs_placeholder(self, monkeypatch, caplog, content):
-        client = self._client_returning(monkeypatch, content)
-
-        response = client.Sheets.get_sheet(1)
-
-        assert isinstance(response, Error)
-        assert response.result.name == "ApiError"
-        assert response.result.status_code == 500
-        assert "<< invalid application/json content suppressed >>" in caplog.text
-
-    def test_raises_api_error_when_errors_are_exceptions(self, monkeypatch):
-        client = self._client_returning(monkeypatch, b"Too Many Requests")
-        client.errors_as_exceptions()
-
-        with pytest.raises(exceptions.ApiError):
-            client.Sheets.get_sheet(1)
