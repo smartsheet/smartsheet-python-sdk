@@ -332,8 +332,11 @@ class Smartsheet:
         # response
         content_dumps = f'"<< {response.headers.get("Content-Type")} content type suppressed >>"'
         if response.headers.get("Content-Type") is not None and "application/json" in response.headers.get("Content-Type"):
-            content = response.content.decode("utf8")
-            content_dumps = json.dumps(json.loads(content), sort_keys=True)
+            try:
+                content_dumps = json.dumps(json.loads(response.content.decode("utf8")), sort_keys=True)
+            except ValueError:
+                # Covers UnicodeDecodeError too. Logging must not hide the error result from the caller.
+                content_dumps = '"<< invalid application/json content suppressed >>"'
         if 200 <= response.status_code <= 299:
             if operation["dl_path"] is None:
                 self._log.debug(
