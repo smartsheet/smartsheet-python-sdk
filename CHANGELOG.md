@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Fixed
 
 - An error response whose body is not JSON, such as an HTML page from a gateway, now returns an `ApiError` when `simplejson` is installed. Before, it raised `requests.exceptions.JSONDecodeError`.
+- Printing a `TypedList` of model objects, such as `print(sheet.rows)`, no longer raises `TypeError`. [#38](https://github.com/smartsheet/smartsheet-python-sdk/issues/38)
 
 ## [5.1.0] - 2026-12-09
 

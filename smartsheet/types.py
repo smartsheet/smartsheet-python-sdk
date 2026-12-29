@@ -114,11 +114,12 @@ class TypedList(MutableSequence):
             )
 
     def __repr__(self):
-        tmp = json.dumps(self.__store)
-        return f"TypedList(item_type={self.item_type}, contents={tmp})"
+        return f"TypedList(item_type={self.item_type}, contents={self})"
 
     def __str__(self):
-        return json.dumps(self.__store)
+        from .util import serialize
+
+        return json.dumps(serialize(self) or [])
 
 
 class TypedObject:
